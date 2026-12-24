@@ -1,0 +1,33 @@
+services:
+  blue:
+    image: nginx:alpine
+    container_name: exam-blue
+    volumes:
+      - ./blue:/usr/share/nginx/html:ro
+    networks:
+      - exam-network
+
+  green:
+    image: nginx:alpine
+    container_name: exam-green
+    volumes:
+      - ./green:/usr/share/nginx/html:ro
+    networks:
+      - exam-network
+
+  proxy:
+    image: nginx:alpine
+    container_name: exam-router
+    ports:
+    -    "8081:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+    depends_on:
+      - blue
+      - green
+    networks:
+      - exam-network
+
+networks:
+  exam-network:
+    driver: bridge
